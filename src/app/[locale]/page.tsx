@@ -6,6 +6,7 @@ import Link from "next/link"; // Use standard Next.js Link
 import { MinimalHeader } from "@/components/layout/MinimalHeader";
 import { Footer } from "@/components/layout/Footer";
 import { Terminal, Camera } from "lucide-react";
+import { brandName } from "@/lib/owner";
 
 // SEO Metadata for the landing page
 export async function generateMetadata(): Promise<Metadata> {
@@ -70,7 +71,7 @@ export default async function HomePage() {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "WebSite",
-            name: "Portfolio",
+            name: brandName,
             url: `https://${process.env.NEXT_PUBLIC_ROOT_DOMAIN}`,
             potentialAction: {
               "@type": "SearchAction",

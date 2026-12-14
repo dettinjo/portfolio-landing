@@ -1,12 +1,30 @@
 import { getTranslations } from "next-intl/server";
-import { Metadata } from "next"; // 1. Metadaten-Typ importieren
+import { Metadata } from "next";
+import { ownerFullName } from "@/lib/owner";
 
-// 2. Diese Funktion für dynamische Metadaten hinzufügen
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("PrivacyPage");
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "PrivacyPage" });
 
   return {
     title: t("title"),
+    description: t("title"),
+    openGraph: {
+      title: t("title"),
+      description: t("title"),
+    },
+    robots: {
+      index: false,
+      follow: true,
+      googleBot: {
+        index: false,
+        follow: true,
+      },
+    },
   };
 }
 
@@ -14,7 +32,7 @@ export default async function PrivacyPolicyPage() {
   const t = await getTranslations("PrivacyPage");
 
   const values = {
-    name: process.env.NEXT_PUBLIC_FULL_NAME || "",
+    name: ownerFullName,
     street: process.env.NEXT_PUBLIC_STREET_ADDRESS || "",
     city: process.env.NEXT_PUBLIC_CITY_ADDRESS || "",
     email: process.env.NEXT_PUBLIC_EMAIL_ADDRESS || "",

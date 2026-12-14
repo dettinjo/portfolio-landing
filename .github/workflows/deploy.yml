@@ -34,17 +34,17 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
           build-args: |
-            NEXT_PUBLIC_FULL_NAME=${{ secrets.NEXT_PUBLIC_FULL_NAME || 'Joel Dettinger' }}
-            NEXT_PUBLIC_EMAIL_ADDRESS=${{ secrets.NEXT_PUBLIC_EMAIL_ADDRESS || 'dettinger.joel@gmail.com' }}
-            NEXT_PUBLIC_PHONE_NUMBER=${{ secrets.NEXT_PUBLIC_PHONE_NUMBER || '-' }}
-            NEXT_PUBLIC_STREET_ADDRESS=${{ secrets.NEXT_PUBLIC_STREET_ADDRESS || 'Hugo-Römpler-Str. 15' }}
-            NEXT_PUBLIC_CITY_ADDRESS=${{ secrets.NEXT_PUBLIC_CITY_ADDRESS || '75328 Schömberg' }}
-            NEXT_PUBLIC_GITHUB_USERNAME=${{ secrets.NEXT_PUBLIC_GITHUB_USERNAME || 'dettinjo' }}
-            NEXT_PUBLIC_LINKEDIN_USERNAME=${{ secrets.NEXT_PUBLIC_LINKEDIN_USERNAME || 'joeldettinger' }}
-            NEXT_PUBLIC_INSTAGRAM_USERNAME=${{ secrets.NEXT_PUBLIC_INSTAGRAM_USERNAME || 'joeldettinger' }}
-            NEXT_PUBLIC_ROOT_DOMAIN=${{ secrets.NEXT_PUBLIC_ROOT_DOMAIN || 'joeldettinger.de' }}
-            NEXT_PUBLIC_SOFTWARE_DOMAIN=${{ secrets.NEXT_PUBLIC_SOFTWARE_DOMAIN || 'codeby.joeldettinger.de' }}
-            NEXT_PUBLIC_PHOTOGRAPHY_DOMAIN=${{ secrets.NEXT_PUBLIC_PHOTOGRAPHY_DOMAIN || 'photosby.joeldettinger.de' }}
+            NEXT_PUBLIC_FULL_NAME=${{ secrets.NEXT_PUBLIC_FULL_NAME || vars.NEXT_PUBLIC_FULL_NAME }}
+            NEXT_PUBLIC_EMAIL_ADDRESS=${{ secrets.NEXT_PUBLIC_EMAIL_ADDRESS || vars.NEXT_PUBLIC_EMAIL_ADDRESS }}
+            NEXT_PUBLIC_PHONE_NUMBER=${{ secrets.NEXT_PUBLIC_PHONE_NUMBER || vars.NEXT_PUBLIC_PHONE_NUMBER }}
+            NEXT_PUBLIC_STREET_ADDRESS=${{ secrets.NEXT_PUBLIC_STREET_ADDRESS || vars.NEXT_PUBLIC_STREET_ADDRESS }}
+            NEXT_PUBLIC_CITY_ADDRESS=${{ secrets.NEXT_PUBLIC_CITY_ADDRESS || vars.NEXT_PUBLIC_CITY_ADDRESS }}
+            NEXT_PUBLIC_GITHUB_USERNAME=${{ secrets.NEXT_PUBLIC_GITHUB_USERNAME || vars.NEXT_PUBLIC_GITHUB_USERNAME }}
+            NEXT_PUBLIC_LINKEDIN_USERNAME=${{ secrets.NEXT_PUBLIC_LINKEDIN_USERNAME || vars.NEXT_PUBLIC_LINKEDIN_USERNAME }}
+            NEXT_PUBLIC_INSTAGRAM_USERNAME=${{ secrets.NEXT_PUBLIC_INSTAGRAM_USERNAME || vars.NEXT_PUBLIC_INSTAGRAM_USERNAME }}
+            NEXT_PUBLIC_ROOT_DOMAIN=${{ secrets.NEXT_PUBLIC_ROOT_DOMAIN || vars.NEXT_PUBLIC_ROOT_DOMAIN }}
+            NEXT_PUBLIC_SOFTWARE_DOMAIN=${{ secrets.NEXT_PUBLIC_SOFTWARE_DOMAIN || vars.NEXT_PUBLIC_SOFTWARE_DOMAIN }}
+            NEXT_PUBLIC_PHOTOGRAPHY_DOMAIN=${{ secrets.NEXT_PUBLIC_PHOTOGRAPHY_DOMAIN || vars.NEXT_PUBLIC_PHOTOGRAPHY_DOMAIN }}
 
       - name: Deploy via Komodo (signed webhook → pull + redeploy stack "portfolio-landing")
         env:

@@ -16,6 +16,8 @@ import {
   setRequestLocale,
 } from "next-intl/server";
 import { isValidLocale, routing } from "@/i18n/routing";
+import { ownerFirstName } from "@/lib/owner";
+import { AnalyticsEnhancer } from "@/components/analytics/AnalyticsEnhancer";
 import { notFound } from "next/navigation";
 import React from "react";
 
@@ -28,18 +30,17 @@ const inter = Inter({ subsets: ["latin"] });
 
 // This metadata function receives resolved params, so its signature is correct.
 export async function generateMetadata({
-  params: { locale },
+  params,
 }: {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
+  const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "HomePageSEO" });
-  const fullName = process.env.NEXT_PUBLIC_FULL_NAME || "Portfolio";
-  const firstName = fullName.split(" ")[0];
 
   const rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN || "";
   return {
-    title: t("title", { name: firstName }),
-    description: t("description", { name: firstName }),
+    title: t("title", { name: ownerFirstName }),
+    description: t("description", { name: ownerFirstName }),
     alternates: {
       canonical: `https://${rootDomain}`,
       languages: {
@@ -70,6 +71,10 @@ export default async function RootLocaleLayout({
   const messages = await getMessages();
 
   const umamiWebsiteId = process.env.UMAMI_WEBSITE_ID;
+  const umamiDomain = (process.env.NEXT_PUBLIC_ROOT_DOMAIN ?? "")
+    .trim()
+    .replace(/^https?:\/\//i, "")
+    .split("/")[0];
 
   return (
     <html lang={locale} suppressHydrationWarning>
@@ -81,17 +86,28 @@ export default async function RootLocaleLayout({
       >
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <NextIntlClientProvider locale={locale} messages={messages}>
+            <AnalyticsEnhancer />
             {children}
           </NextIntlClientProvider>
         </ThemeProvider>
         <Analytics />
         <SpeedInsights />
         {umamiWebsiteId && (
-          <Script
-            src="/api/sys-client"
-            data-website-id={umamiWebsiteId}
-            strategy="afterInteractive"
-          />
+          <>
+            <Script
+              src="/api/sys-client"
+              data-website-id={umamiWebsiteId}
+              data-domains={umamiDomain || undefined}
+              data-performance="true"
+              strategy="afterInteractive"
+            />
+            <Script
+              src="/api/sys-rec/recorder.js"
+              data-website-id={umamiWebsiteId}
+              data-host-url="/api/sys-rec"
+              strategy="lazyOnload"
+            />
+          </>
         )}
       </body>
     </html>
