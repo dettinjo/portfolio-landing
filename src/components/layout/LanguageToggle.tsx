@@ -30,6 +30,9 @@ export function LanguageToggle() {
       onClick={handleLanguageSwitch}
       disabled={isPending} // Disable button during transition
       aria-label={`Switch language to ${nextLocale.toUpperCase()}`}
+      data-umami-event="locale_switched"
+      data-umami-event-from={currentLocale}
+      data-umami-event-to={nextLocale}
     >
       <span className="text-sm font-semibold">
         {currentLocale.toUpperCase()}

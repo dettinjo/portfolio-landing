@@ -1,20 +1,55 @@
 import { getTranslations } from "next-intl/server";
-import { Metadata } from "next"; // 1. Metadaten-Typ importieren
+import { Metadata } from "next";
+import { ownerFullName } from "@/lib/owner";
 
-// 2. Diese Funktion für dynamische Metadaten hinzufügen
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("ImprintPage");
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "ImprintPage" });
 
   return {
     title: t("title"),
+    description: t("title"),
+    openGraph: {
+      title: t("title"),
+      description: t("title"),
+    },
+    robots: {
+      index: false,
+      follow: true,
+      googleBot: {
+        index: false,
+        follow: true,
+      },
+    },
   };
+}
+
+function ContentBlock({
+  title,
+  content,
+}: {
+  title: string;
+  content: string[];
+}) {
+  return (
+    <div className="space-y-1">
+      <h2 className="text-xl font-semibold">{title}</h2>
+      {content.map((line, index) => (
+        <p key={index}>{line}</p>
+      ))}
+    </div>
+  );
 }
 
 export default async function Imprintage() {
   const t = await getTranslations("ImprintPage");
 
   const values = {
-    name: process.env.NEXT_PUBLIC_FULL_NAME || "",
+    name: ownerFullName,
     street: process.env.NEXT_PUBLIC_STREET_ADDRESS || "",
     city: process.env.NEXT_PUBLIC_CITY_ADDRESS || "",
     phone: process.env.NEXT_PUBLIC_PHONE_NUMBER || "[Not specified]",
@@ -38,21 +73,6 @@ export default async function Imprintage() {
     t("section3_content.name", values),
     t("section3_content.address", values),
   ];
-
-  const ContentBlock = ({
-    title,
-    content,
-  }: {
-    title: string;
-    content: string[];
-  }) => (
-    <div className="space-y-1">
-      <h2 className="text-xl font-semibold">{title}</h2>
-      {content.map((line, index) => (
-        <p key={index}>{line}</p>
-      ))}
-    </div>
-  );
 
   return (
     <div className="container mx-auto max-w-4xl py-16 px-4">
