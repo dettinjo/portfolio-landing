@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next';
+import { AI_CRAWLER_USER_AGENTS } from '@/lib/ai-crawlers';
 
 export default function robots(): MetadataRoute.Robots {
   // Read domain names from environment variables
@@ -12,6 +13,10 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: '*',
         allow: '/',
         disallow: '/photography/leave-a-review/',
+      },
+      {
+        userAgent: [...AI_CRAWLER_USER_AGENTS],
+        disallow: '/',
       },
     ],
     sitemap: [

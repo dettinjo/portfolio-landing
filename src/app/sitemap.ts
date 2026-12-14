@@ -7,25 +7,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const photographyDomain = process.env.NEXT_PUBLIC_PHOTOGRAPHY_DOMAIN;
   const rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN;
 
-  /*
-  const routes = [
-    { url: `https://${rootDomain}`, priority: 1.0 },
-    { url: `https://${softwareDomain}`, priority: 0.9 },
-    { url: `https://${photographyDomain}`, priority: 0.9 },
-    { url: `https://${rootDomain}/imprint`, priority: 0.5 },
-    { url: `https://${rootDomain}/privacy_policy`, priority: 0.5 },
-  ];
-  */
-
   const routes: MetadataRoute.Sitemap = [];
 
   // 1. Root Domain (Landing Page) - for each locale
   routing.locales.forEach((locale) => {
-    // Handle default locale prefix logic if needed (e.g. 'en' might be at root '/')
-    // But sitemap usually prefers explicit paths.
-    // For simplicity with next-intl, we can map:
-    // en -> /
-    // de -> /de
     const prefix = locale === routing.defaultLocale ? "" : `/${locale}`;
 
     routes.push({
@@ -33,20 +18,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 1.0,
-    });
-
-    routes.push({
-      url: `https://${rootDomain}${prefix}/imprint`,
-      lastModified: new Date(),
-      changeFrequency: "yearly",
-      priority: 0.5,
-    });
-
-    routes.push({
-      url: `https://${rootDomain}${prefix}/privacy_policy`,
-      lastModified: new Date(),
-      changeFrequency: "yearly",
-      priority: 0.5,
     });
   });
 
